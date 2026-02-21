@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas XII TKJ B - Jaringan Komputer</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace; /* Font Teknologi */
+            background-color: #0f172a; /* Dark Blue Background */
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: #1e293b;
+            border-bottom: 2px solid #06b6d4; /* Neon Cyan */
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #06b6d4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a:hover {
+            color: #06b6d4;
+            text-shadow: 0 0 8px #06b6d4;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid #334155;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            margin-right: 10px;
+            box-shadow: 0 0 10px #22c55e;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* --- SECTION TITLES --- */
+        h2.section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #06b6d4;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 2px;
+            background: #06b6d4;
+            margin: 10px auto 0;
+            box-shadow: 0 0 10px #06b6d4;
+        }
+
+        /* --- WALI KELAS (SERVER NODE) --- */
+        .walikelas-section {
+            background-color: #1e293b;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            margin-bottom: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .walikelas-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #06b6d4;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        /* --- STRUKTUR KELAS (TOPOLOGY TREE) --- */
+        .struktur-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .level {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        /* Garis penghubung struktur */
+        .level:not(:last-child)::after {
+            content: '↓';
+            position: absolute;
+            bottom: -2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #06b6d4;
+            font-size: 1.5rem;
+        }
+
+        .struktur-card {
+            background-color: #1e293b;
+            border: 1px solid #06b6d4;
+            padding: 1rem;
+            border-radius: 8px;
+            width: 200px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .struktur-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .struktur-card h3 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .struktur-card p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* --- GALERI SISWA (GRID NETWORK) --- */
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .siswa-card {
+            background-color: #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+       
+
+        .siswa-card:hover {
+            border-color: #06b6d4;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+
+        .siswa-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            filter: grayscale(20%);
+        }
+
+        .siswa-card:hover .siswa-img {
+            filter: grayscale(0%);
+        }
+
+        .siswa-info {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .siswa-info h4 {
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .siswa-info span {
+            font-size: 0.75rem;
+            color: #06b6d4;
+        }
+            
+        /* --- FOOTER --- */
+        footer {
+            background-color: #020617;
+            color: #64748b;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid #334155;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .level {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .level:not(:last-child)::after {
+                content: '↓';
+                bottom: -1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Network XII TKJ B</div>
+        <nav>
+            <ul>
+                <li><a href="#walikelas">Admin</a></li>
+                <li><a href="#struktur">Struktur</a></li>
+                <li><a href="#galeri">Node (Siswa)</a></li>
+                <li><a href="#Memories">Memories</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1><span class="status-indicator"></span>Koneksi Established</h1>
+        <p>Selamat datang di jaringan lokal kelas XII TKJ B. Sistem berjalan dengan stabil.</p>
+    </section>
+
+    <div class="container">
+        
+        <!-- WALI KELAS -->
+        <section id="walikelas">
+            <h2 class="section-title">Server Utama (Walikelas)</h2>
+            <div class="walikelas-section">
+                <!-- Ganti src dengan foto walikelas Anda -->
+                <img src="pak yun.jpeg" alt="Foto Walikelas" class="walikelas-img">
+                <h3>YUNASRIL</h3>
+                <p>Mengatur konfigurasi dan routing kelas agar berjalan sesuai protokol pendidikan.</p>
+            </div>
+        </section>
+
+        <!-- STRUKTUR KELAS -->
+        <section id="struktur">
+            <h2 class="section-title">Topologi Struktur Kelas</h2>
+            <div class="struktur-container">
+                
+                <!-- Level 1: danton -->
+                <div class="level">
+                    <div class="struktur-card">
+                        <h3>Danton</h3>
+                        <p>Muhammad Naldi</p>
+                    </div>
+                    
+                </div>
+
+                <!-- Level 2: Poltar & Poltir -->
+                <div class="level">
+                    <div class="struktur-card">
+                        <h3>Poltar</h3>
+                        <p>Bayu Febrian</p>
+                    </div>
+                <div class="level">
+                    <div class="struktur-card">
+                        <h3>Poltir</h3>
+                        <p>Rahmattul Noor Aina</p>
+                    </div>
+                    
+        </section>
+
+        <!-- GALERI SISWA -->
+        <section id="galeri">
+            <h2 class="section-title">Daftar Node (Siswa)</h2>
+            <div class="galeri-grid">
+                <!-- Card Siswa 1 -->
+                <div class="siswa-card">
+                    <!-- Ganti src dengan foto siswa -->
+                    <img src="adisty.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Adisty Azzahra</h4>
+                        <span>192.xx.xx.01</span>
+                    </div>
+                </div>
+                
+                <!-- Card Siswa 2 -->
+                <div class="siswa-card">
+                    <img src="adiyat.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Adiyat Fitra Mulk</h4>
+                        <span>192.xx.xx.02</span>
+                    </div>
+                </div>
+
+                <!-- Card Siswa 3 -->
+                <div class="siswa-card">
+                    <img src="adnan.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Adnan Angkana</h4>
+                        <span>192.xx.xx.03</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="dani.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Ahmad Dani</h4>
+                        <span>192.xx.xx.04</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="alip.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Alifiansyah</h4>
+                        <span>192.xx.xx.05</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="amel.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Amelia Jenita</h4>
+                        <span>192.xx.xx.06</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="asifa.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Asyifa Althafunnisa</h4>
+                        <span>192.xx.xx.07</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="ayu.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Ayu Ramadhani</h4>
+                        <span>192.xx.xx.08</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="bayu.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Bayu Febrian</h4>
+                        <span>192.xx.xx.09</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="celsi.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Chelsi Irsa Rahayu</h4>
+                        <span>192.xx.xx.10</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="cici.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Chindia Erianza</h4>
+                        <span>192.xx.xx.11</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="dian.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Dian Muhaimi</h4>
+                        <span>192.xx.xx.12</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="elsa.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Elsya Fatma Febrianti</h4>
+                        <span>192.xx.xx.13</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="epi.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Farrys Fazrul Haq</h4>
+                        <span>192.xx.xx.14</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="pela.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Fella Natasya</h4>
+                        <span>192.xx.xx.15</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="hafiz.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Hidayatul Hafis</h4>
+                        <span>192.xx.xx.16</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="ilza.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Ilza Zahara</h4>
+                        <span>192.xx.xx.17</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="kayla.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Kayla Rinaldi Putri</h4>
+                        <span>192.xx.xx.18</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="kelpin.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Kelvin Rizaldi</h4>
+                        <span>192.xx.xx.19</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="rafli.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>M. Rafli</h4>
+                        <span>192.xx.xx.20</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="miftah.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Miftahul Jannah</h4>
+                        <span>192.xx.xx.21</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="miranti.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Miranti</h4>
+                        <span>192.xx.xx.22</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="naldi.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Muhammad Naldi</h4>
+                        <span>192.xx.xx.23</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="umar.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Muhammad Yugha Al Fikry</h4>
+                        <span>192.xx.xx.24</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="kapi.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Muhammad Alkafi</h4>
+                        <span>192.xx.xx.25</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="nadia.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Nadia Saputri</h4>
+                        <span>192.xx.xx.26</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="navila.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Navila Putri Oktavia</h4>
+                        <span>192.xx.xx.27</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="nesqya.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Nesqya Putri Yelva</h4>
+                        <span>192.xx.xx.28</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="uus.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Radius</h4>
+                        <span>192.xx.xx.29</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="aina.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Rahmattul Noor Aina</h4>
+                        <span>192.xx.xx.30</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="raipan.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Raifan</h4>
+                        <span>192.xx.xx.31</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="reisya.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Rhesya Khaira Jhonanda</h4>
+                        <span>192.xx.xx.32</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="salsa.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Salsa Billa</h4>
+                        <span>192.xx.xx.33</span>
+                    </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="suci.jpeg" alt="Siswa" class="siswa-img">
+                    <div class="siswa-info">
+                        <h4>Suci Rahmadani</h4>
+                        <span>192.xx.xx.34</span>
+                    </div>
+            
+                </div>
+                </section>
+
+        <section id="Memories">
+            <h2 class="section-title">Memories</h2>
+            <div class="galeri-grid">
+
+                <div class="siswa-card">
+                    <img src="taruna 3.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                       
+                        </div>
+                </div>
+
+            <div class="siswa-card">
+                    <img src="taruna 2.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="taruna 4.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="taruna 5.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="taruna 6.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="taruna 7.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+
+                <div class="siswa-card">
+                    <img src="taruna 9.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="taruni.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="taruni1.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="truni3.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+            <div class="siswa-card">
+                    <img src="upi.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="praktek.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="pulang.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="fotbar2.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="fotbar3.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="otbar.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="ambil raport.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="ambil raport 2.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="makn2.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="maulid 2.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="maulid.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="minum2.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <img src="hari guru.jpeg" alt="Memories" class="siswa-img">
+                    <div class="siswa-info">
+                      
+                        </div>
+                </div>
+             
+                <div class="siswa-card">
+                    <video controls class="siswa-img">
+                        <source src="nikahan naldi.mp4" type="video/mp4">
+                      
+                        </div>
+                
+              <div class="siswa-card">
+                    <video controls class="siswa-img">
+                        <source src="pembuatan labor.mp4" type="video/mp4">
+                      
+                        </div>
+
+                         <div class="siswa-card">
+                    <video controls class="siswa-img">
+                        <source src="hariguru.mp4" type="video/mp4">
+                      
+                        </div>
+
+                         <div class="siswa-card">
+                    <video controls class="siswa-img">
+                        <source src="apel.mp4" type="video/mp4">
+                      
+                        </div>
